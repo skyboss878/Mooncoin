@@ -1,0 +1,274 @@
+:root {
+    --dark-bg: #0d011f;
+    --primary-purple: #c246f0;
+    --light-purple: #e09bff;
+    --text-color: #f0f0f0;
+    --glow-color: #f7e07a; /* For the coin's glow */
+    --shadow-color: rgba(0, 0, 0, 0.7);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    background: var(--dark-bg);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at top left, rgba(100, 0, 150, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at bottom right, rgba(200, 0, 250, 0.1) 0%, transparent 50%);
+    opacity: 0.7;
+    animation: galaxyPulse 20s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes galaxyPulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 0.7; }
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative; /* For z-index context */
+    z-index: 1;
+}
+
+header {
+    width: 100%;
+    padding: 40px 0 20px;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3em;
+    color: var(--primary-purple);
+    text-shadow: 0 0 15px var(--primary-purple), 0 0 30px rgba(194, 70, 240, 0.5);
+    margin-bottom: 10px;
+}
+
+.logo .ticker {
+    font-size: 0.7em;
+    color: var(--light-purple);
+}
+
+.hero {
+    padding: 60px 0;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5em;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.tagline {
+    font-size: 1.3em;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-bottom: 30px;
+    color: var(--light-purple);
+}
+
+.viral-slogan {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8em;
+    color: var(--glow-color);
+    text-shadow: 0 0 15px var(--glow-color), 0 0 30px rgba(247, 224, 122, 0.5);
+    margin-bottom: 50px;
+    animation: pulseGlow 1.5s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 10px var(--glow-color), 0 0 20px rgba(247, 224, 122, 0.3); }
+    100% { text-shadow: 0 0 20px var(--glow-color), 0 0 40px rgba(247, 224, 122, 0.6); }
+}
+
+.coin-display {
+    margin-bottom: 50px;
+}
+
+.mooncoin-img {
+    width: 300px; /* Adjust size as needed */
+    height: auto;
+    border-radius: 50%; /* If your coin is circular */
+    box-shadow: 0 0 30px var(--primary-purple), 0 0 60px rgba(194, 70, 240, 0.4);
+    transition: transform 0.3s ease-in-out, box-shadow 0.5s ease-in-out;
+}
+
+.mooncoin-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px var(--primary-purple), 0 0 80px rgba(194, 70, 240, 0.6);
+}
+
+/* JavaScript will add this class for active glow */
+.mooncoin-img.glowing {
+    animation: coinGlowPulse 2s infinite alternate;
+}
+
+@keyframes coinGlowPulse {
+    0% { box-shadow: 0 0 30px var(--primary-purple), 0 0 60px rgba(194, 70, 240, 0.4); }
+    100% { box-shadow: 0 0 50px var(--primary-purple), 0 0 100px rgba(194, 70, 240, 0.8); }
+}
+
+
+.cta-section {
+    margin-top: 30px;
+}
+
+.pre-cta {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: var(--light-purple);
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-purple);
+    color: var(--text-color);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4em;
+    padding: 15px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 20px var(--primary-purple), 0 0 40px rgba(194, 70, 240, 0.5);
+}
+
+.btn-primary:hover {
+    background-color: var(--light-purple);
+    color: var(--dark-bg);
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px var(--light-purple), 0 0 60px rgba(224, 155, 255, 0.7);
+}
+
+.post-cta {
+    font-size: 0.9em;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+footer {
+    width: 100%;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.social-links {
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 0 15px;
+    transition: transform 0.2s ease;
+}
+
+.social-links a img {
+    width: 40px;
+    height: 40px;
+    filter: drop-shadow(0 0 5px var(--primary-purple));
+    transition: filter 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-5px);
+}
+
+.social-links a:hover img {
+    filter: drop-shadow(0 0 10px var(--light-purple));
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2.5em;
+    }
+
+    .hero h2 {
+        font-size: 2.5em;
+    }
+
+    .tagline {
+        font-size: 1.1em;
+        padding: 0 10px;
+    }
+
+    .viral-slogan {
+        font-size: 1.4em;
+    }
+
+    .mooncoin-img {
+        width: 250px;
+    }
+
+    .btn-primary {
+        font-size: 1.2em;
+        padding: 12px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 2em;
+    }
+    .logo .ticker {
+        font-size: 0.8em;
+    }
+    .hero h2 {
+        font-size: 2em;
+    }
+    .tagline {
+        font-size: 1em;
+    }
+    .viral-slogan {
+        font-size: 1.2em;
+    }
+    .mooncoin-img {
+        width: 200px;
+    }
+    .social-links a img {
+        width: 35px;
+        height: 35px;
+    }
+}
